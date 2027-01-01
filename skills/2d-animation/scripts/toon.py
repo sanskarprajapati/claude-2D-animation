@@ -9,7 +9,7 @@ from pathlib import Path
 import cv2, numpy as np
 R = Path(os.environ.get("TOON_ROOT", ".")).resolve()
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
-W, H, FPS = 1920, 1080, 24
+W, H, FPS = (int(n) for n in os.environ.get("TOON_SIZE", "1920x1080x24").split("x"))      # chronicle: 1920x960x30
 THREADS = min(4, os.cpu_count() or 1)
 hexc = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
 # Flat colours that drawings snap to. Add your own: t.PAL += ["#12AB34"]
@@ -54,9 +54,9 @@ def _flatten(rgb):
     return out
 
 @lru_cache(maxsize=80)
-def load(path, extra=(), key=None):
-    """Drawing -> 1920x1080 premultiplied RGBA. Cached on disk. key='#00FF00' cuts a flat background out."""
-    p = R / path; c = R / "tmp/cache" / (hashlib.sha1(repr((2, str(p), extra, key, PAL, sorted(FLATTEN.items()))).encode()).hexdigest()[:16] + ".npy"); c.parent.mkdir(exist_ok=True, parents=True)
+def load(path, extra=(), key=None, snap=True):
+    """Drawing -> 1920x1080 premultiplied RGBA. Cached on disk. key='#00FF00' cuts a flat background out. snap=False keeps soft shading."""
+    p = R / path; c = R / "tmp/cache" / (hashlib.sha1(repr((3, str(p), extra, key, snap, W, H, PAL, sorted(FLATTEN.items()))).encode()).hexdigest()[:16] + ".npy"); c.parent.mkdir(exist_ok=True, parents=True)
     if c.exists() and c.stat().st_mtime > p.stat().st_mtime: return np.load(c).astype(np.float32) / 255
     raw = cv2.imread(str(p), cv2.IMREAD_UNCHANGED)
     if raw is None: raise FileNotFoundError(f"cannot read the drawing {p}")
@@ -64,7 +64,7 @@ def load(path, extra=(), key=None):
     im = cv2.cvtColor(raw, cv2.COLOR_GRAY2RGBA if raw.ndim == 2 else cv2.COLOR_BGRA2RGBA if raw.shape[2] == 4 else cv2.COLOR_BGR2RGBA).astype(np.float32)
     a = im[..., 3:] / 255
     if key: a, im = _unkey(im, hexc(key))
-    rgb = _flatten(_snap(im[..., :3] * a + 255 * (1 - a), extra)); rgb = np.clip(rgb - 255 * (1 - a), 0, 255)
+    rgb = im[..., :3] * a + 255 * (1 - a); rgb = _flatten(_snap(rgb, extra)) if snap else rgb; rgb = np.clip(rgb - 255 * (1 - a), 0, 255)
     o = np.dstack([rgb, a * 255]); s = max(W / o.shape[1], H / o.shape[0])
     o = cv2.resize(o, (round(o.shape[1] * s), round(o.shape[0] * s)), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
     y, x = (o.shape[0] - H) // 2, (o.shape[1] - W) // 2; o = np.clip(o[y:y + H, x:x + W], 0, 255)

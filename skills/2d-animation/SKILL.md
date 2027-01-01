@@ -1,6 +1,6 @@
 ---
 name: 2d-animation
-description: Make short hand-drawn style 2D clips (5-20 s, 1080p, 24 fps, with sound) from an idea, in one of two styles - "storytime" (flat, funny, talking, lip sync) or "nightfall" (dark painted night, cinematic, no words). Any image tool that accepts a reference picture makes the drawings; Claude writes the code that moves them. Use when asked for a 2D animation, cartoon clip, storytime or nightfall style, storytime video, animated character, or to animate a drawn character.
+description: Make short hand-drawn style 2D clips (5-20 s, 1080p, 24 fps, with sound) from an idea, in one of three styles - "storytime" (flat, funny, talking, lip sync), "nightfall" (dark painted night, cinematic, no words) or "chronicle" (narrated comedy history, white ball heads, heavy ink, painted sets). Any image tool that accepts a reference picture makes the drawings; Claude writes the code that moves them. Use when asked for a 2D animation, cartoon clip, storytime, nightfall or chronicle style, storytime video, animated character, or to animate a drawn character.
 ---
 
 # 2D animation from generated drawings
@@ -11,8 +11,9 @@ description: Make short hand-drawn style 2D clips (5-20 s, 1080p, 24 fps, with s
 |---|---|---|---|
 | **storytime** | `/storytime IDEA` | flat colours, thick black outline, white background or simple sets; funny, talks, lip sync | this file |
 | **nightfall** | `/nightfall IDEA` | dark painted night, thin ink lines, moonlight, one warm colour; quiet, no words, smooth layered movement | this file, then `references/nightfall.md`, which replaces steps 3 to 9 |
+| **chronicle** | `/chronicle IDEA` | white ball heads, heavy tapered ink, one hard shadow, painted sets; a narrator, poses that snap, a drifting camera | this file, then `references/chronicle.md`, which replaces the style block and steps 3 to 9 |
 
-The user names a style, in a command or in a sentence: use it and do not ask. No style named: a joke, a character who talks or a voice means **storytime**; night, mood, cinematic, sad, scary or no words means **nightfall**. If it could be both, ask one short question with these two names. Never mix the two in one clip.
+The user names a style, in a command or in a sentence: use it and do not ask. No style named: a joke, a character who talks or a voice means **storytime**; night, mood, cinematic, sad, scary or no words means **nightfall**; history, a narrator or a costume cast means **chronicle**. If more than one fits, ask one short question with these names. Never mix styles in one clip.
 
 The rest of this file is written for storytime.
 
@@ -52,7 +53,7 @@ Then show the user the clip, and say plainly what is still weak. You can measure
 - **Natural speed.** A big change of the body takes 8 to 14 frames, and a feeling needs half a second to be read. What only travels (camera, background, cars, thrown things) moves on every frame, never in steps.
 - **Same camera in one shot, same character in all shots.** Head size, number of leaves on the plant, side of the door handle, position of the sign: write them down and check them. These are the faults viewers call "AI".
 - **Throw a picture out** when it has wrong fingers, a changed face, hair or clothes, another head size, extra lines, or gradients in a flat style.
-- **Original characters only.** Do not make a character look like an existing cartoon, channel or person, do not put someone else's frames in the clip, and do not upload them as a reference. Studying craft (line, timing, framing) is fine.
+- **Original characters only.** Do not make a character look like an existing cartoon, channel or person, and do not put someone else's frames in the clip. Studying craft (line, timing, framing) is fine. Do not upload someone else's frames as a reference either, with one exception: in **chronicle**, when the user asks for it, a private *style board* of frames may be the reference, for line, shading and proportions only (`references/chronicle.md`).
 - **Privacy.** Send no names, emails or file paths to image services. Never print or save API keys.
 - **Money.** Never buy credits or change an account. Stop and tell the user when credits run out.
 

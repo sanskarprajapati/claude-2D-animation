@@ -1,7 +1,7 @@
 {
   "name": "2d-animation",
-  "version": "1.1.0",
-  "description": "Make short 2D animated clips in two styles: /storytime (funny, talking, lip sync) and /nightfall (dark, cinematic, no words). Works with any image tool.",
+  "version": "1.2.0",
+  "description": "Make short 2D animated clips in three styles: /storytime (funny, talking, lip sync), /nightfall (dark, cinematic, no words) and /chronicle (narrated history comedy). Works with any image tool.",
   "author": { "name": "sanskarprajapati", "url": "https://github.com/sanskarprajapati" },
   "repository": "https://github.com/sanskarprajapati/claude-2D-animation",
   "license": "MIT"

@@ -1,17 +1,18 @@
 # claude-2D-animation
 
-A skill that lets Claude make short 2D animated clips from an idea, in two styles: funny **storytime** cartoons with voice and lip sync, and dark, quiet **nightfall** films without words.
+A skill that lets Claude make short 2D animated clips from an idea, in three styles: funny **storytime** cartoons with voice and lip sync, dark, quiet **nightfall** films without words, and narrated **chronicle** history comedy.
 
 Your image tool makes the drawings. Claude writes the code that turns them into animation. No video model, no training, and you can use any image tool that accepts a reference picture.
 
-## Two styles, two commands
+## Three styles, three commands
 
 | Style | Type this | You get |
 |---|---|---|
 | **storytime** | `/storytime a man is afraid of his own toaster` | flat, funny, a character who talks |
 | **nightfall** | `/nightfall a lost robot finds a lit window in the snow` | dark painted night, moonlight, no words |
+| **chronicle** | `/chronicle a night watchman guards an empty museum` | history comedy, white ball heads, heavy ink, painted sets, a narrator |
 
-If you installed it as a plugin, the full names are `/2d-animation:storytime` and `/2d-animation:nightfall`. In any other agent, just say the name: "make a clip in nightfall style about ...". If you name no style, the agent picks the one that fits your idea, or asks you.
+If you installed it as a plugin, the full names are `/2d-animation:storytime`, `/2d-animation:nightfall` and `/2d-animation:chronicle`. In any other agent, just say the name: "make a clip in nightfall style about ...". If you name no style, the agent picks the one that fits your idea, or asks you.
 
 ### nightfall
 
@@ -58,7 +59,7 @@ pip install -r claude-2D-animation/skills/2d-animation/requirements.txt
 
 ## Use
 
-Use one of the two commands above, or ask in your own words:
+Use one of the three commands above, or ask in your own words:
 
 > Make a 15 second 2D cartoon about a man who is afraid of his own toaster.
 
@@ -71,6 +72,10 @@ Claude writes a small storyboard, designs a character for you to approve, makes 
 ## How nightfall moves
 
 A few painted pictures are cut into parts: head, coat, leg, shoe, scarf. Code moves every part on every frame, so no pose is swapped for another. The skill has the engine (`night.py`), a heavy walk with feet that stay on the ground (`gait.py`), cloth that follows a line, snow, rain, mist and lamp light, and a guide with prompts and rules ([nightfall.md](skills/2d-animation/references/nightfall.md)). It is good at slow, heavy movement, faces and weather. Running, fights and turning round are weak.
+
+## How chronicle moves
+
+A calm narrator tells a short, silly piece of history. The figures do not move smoothly: one strong drawing snaps to the next with a small squash, and a slow camera keeps the picture alive. So it needs few pictures, 12 to 17 for a 13 second clip. The skill has the code ([chron.py](skills/2d-animation/scripts/chron.py)) and a guide with the script pattern, prompts, timing and the mistakes we made ([chronicle.md](skills/2d-animation/references/chronicle.md)). It is good at faces, costumes and dry jokes. Lip sync, walking and fights are weak.
 
 ## Movement and emotion in storytime
 

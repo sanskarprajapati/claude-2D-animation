@@ -1,8 +1,8 @@
 {
   "name": "2d-animation",
-  "description": "Short 2D animated clips in two styles, storytime and nightfall, made with any image tool.",
+  "description": "Short 2D animated clips in three styles, storytime, nightfall and chronicle, made with any image tool.",
   "owner": { "name": "sanskarprajapati" },
   "plugins": [
-    { "name": "2d-animation", "source": "./", "description": "Make short 2D animated clips: /storytime (funny, talking) and /nightfall (dark, cinematic, no words)." }
+    { "name": "2d-animation", "source": "./", "description": "Make short 2D animated clips: /storytime (funny, talking), /nightfall (dark, cinematic, no words) and /chronicle (narrated history comedy)." }
   ]
 }
