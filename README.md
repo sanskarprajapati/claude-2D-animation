@@ -22,6 +22,15 @@ Previews without sound. Click a picture to open the 1080p video.
 |---|---|
 | [![The scarf](images/8-the-scarf.gif)](videos/6-the-scarf.mp4) **The scarf** | [![The lantern](images/9-the-lantern.gif)](videos/7-the-lantern.mp4) **The lantern** |
 
+### chronicle
+
+Three clips of 13 to 15 seconds, 30 fps. The previews have no sound, and these clips need it: click a picture to open the video with the narrator.
+
+| | |
+|---|---|
+| [![Odo's museum](images/10-odos-museum.gif)](videos/8-odos-museum.mp4) **Odo's museum** | [![General Bruno](images/11-general-bruno.gif)](videos/9-general-bruno.mp4) **General Bruno** |
+| [![Pip the taster](images/12-pip-the-taster.gif)](videos/10-pip-the-taster.mp4) **Pip the taster** | |
+
 ### storytime
 
 Four clips of 15 seconds, 1080p, 24 fps. Click a picture to open the video with sound.
